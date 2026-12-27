@@ -1,0 +1,26 @@
+{
+  "name": "鲤答 · 六科期末刷题室",
+  "short_name": "鲤答刷题",
+  "description": "六科马理论专业课期末刷题：真题还原、章节练习、模拟模考、错题本、大题背诵。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3E9",
+  "theme_color": "#1F2C2D",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
