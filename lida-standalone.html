@@ -1648,7 +1648,8 @@ return '<details class="source-details"><summary>题库来源与使用说明</su
     const types = TYPE_ORDER.filter(t => ids.some(id => fullQ(id).type === t));
     let html = '<p class="lead">把整卷拆开，专攻一种题型。<b>顺序打乱、逐题即判</b>；大题同样配有参考答案与采分点自评。</p><div class="drill-grid">';
     for (const t of types) {
-      const tids = ids.filter(id => fullQ(id).type === t);
+      // 第六科“文本分析专项”只统计九篇文章的原创题；三则原卷综合材料只在整卷中保留。
+      const tids = t === 'material' ? pickPracticeIds(sub.id, t) : ids.filter(id => fullQ(id).type === t);
       let seen = 0, mastered = 0;
       for (const id of tids) { const rec = state.seen[id]; if (!rec) continue; seen++; if (rec.kind === 'subjective' ? rec.ratio === 1 : rec.correct) mastered++; }
       const meta = TYPE_META[t];
