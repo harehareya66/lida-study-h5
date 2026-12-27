@@ -1,6 +1,8 @@
-﻿# 鲤答 · 六科期末刷题室
+# 鲤答 · 六科期末刷题室
 
 手机直接打开：**https://harehareya66.github.io/lida-study-h5/**
+
+![手机扫码直接打开](手机扫码打开.png)
 
 - Android Chrome / Edge：菜单 →「安装应用」或「添加到主屏幕」
 - iPhone Safari：分享 →「添加到主屏幕」
