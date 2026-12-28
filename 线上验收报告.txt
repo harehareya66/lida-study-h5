@@ -1,0 +1,25 @@
+# 鲤答 · 六科期末刷题室 v1.7｜公开 HTTPS 线上验收报告
+
+验收时间：2026-12-28（Asia/Shanghai）
+正式地址：https://harehareya66.github.io/lida-study-h5/
+发布版本：v1.7；线上代码提交 ac9979e；验收用全新 Microsoft Edge 浏览器配置
+运行方式：隔离无头 Microsoft Edge，390×844 移动视口、真实触控事件、真实 GitHub Pages 与 Service Worker
+结果：9 passed / 0 failed；pageErrors=0；appExternalRequests=0；仅同源资源进入缓存
+说明：断网重载时出现 1 次预期网络失败（模拟离线）；浏览器扩展向页面注入的请求不属于应用，也不进入应用缓存。
+
+PASS  01 线上HTTPS首页真实加载：六科、679题、v1.7 — title=鲤答 · 六科期末刷题室；六科入口齐全，安全上下文
+PASS  02 PWA安装条件：manifest可解析、图标齐全、SW接管 — manifest=鲤答 · 六科期末刷题室；display=standalone；SW=activated；缓存键=lida-2d9786f41b；installability=[]
+PASS  03 手机触控：进入第六科→章节→作答→判分并记录 — 章节首题 xi_a_001 已提交；这题答错了，订正一下；已练 1 题
+PASS  04 断网重载：已缓存页面、题库与科目章节仍可进入 — 离线重载成功；六科/九章/新题可进入；当前题『习近平总书记把中华文明的突出特性与中华民族的精神品格…』有作答控件；学习记录保留（已练1题）
+PASS  05 线上社会学v1.7：13章/175题，教材课后题可触控展开并自评 — 社会学13章/175题；第一章12题含教材课后题；soc_tb_008标签/题干/出处正确，参考答案389字、采分点6项，勾1项写入进度与错题
+PASS  06 线上v1.4文本分析回归：九篇全名20道，专项只抽九篇且无旧集名 — 线上背诵20道、专项池20道全部属于九篇；当前文章《推动我国生态文明建设迈向新台阶》；无旧集名/简称露出
+PASS  07 线上v1.5勘误：真卷多选第7题 ABCD 判对得2分，旧误判自动恢复 — 线上 ABCD 四项可点并判正确 2/2；旧 ABCD 误判成绩自动从 0→2 分，错题转已订正，天数与其余进度保留
+PASS  08 线上v1.6题目反馈：真作答后保存、刷新仍在、可改不重复、数据页复制与撤销 — 作答上下文随反馈保存：1条→刷新仍在→同题修改仍1条→数据页可复制/撤销→清空；反馈仅在本机，不上传
+PASS  09 线上v1.7教材课后题：55题/九篇不变，3套模拟卷大题全来自教材，旧记录自动清理并提示 — 线上55教材题（26简答/29论述、11单元）+3套模拟卷各4道教材大题；原有真卷24题保留；旧记录清理/有效记录与天数保留/迁移提示已实测；背诵简答28道均含教材标签，展开参考答案323字/5采分点
+Online summary: 9 passed, 0 failed; pageErrors=0; appExternalRequests=0; failedNetworkEvents=1
+Cache entries: {"lida-2d9786f41b":4}
+Same-origin cached resources: 4; cross-origin/non-app cached: 0
+Browser-extension injected requests (not from app): 55
+Failed (expected during offline reload): [{"error":"net::ERR_INTERNET_DISCONNECTED","type":"Script"}]
+
+结论：手机触控打开教材课后题、展开参考答案/采分点、勾选自评并进入错题本；3套模拟卷各2简答+2论述均抽自55道教材思考题；旧版下架题记录清理、有效记录保留、旧会话重置并显示迁移提示；断网重载及缓存命中正常。
